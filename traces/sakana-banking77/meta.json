@@ -1,0 +1,12 @@
+{
+  "model": "fwpkm-l12-fa-pkm2_6_10",
+  "dataset": "banking77",
+  "layer": 2,
+  "rows": 262144,
+  "batches": 20,
+  "ids_per_batch": 32768,
+  "k": 128,
+  "layout": "uint32 little endian",
+  "distinct_rows": 80054,
+  "sha256": "4e2193ceaa7c926884f5c73d20528bd0f6741eff594130a9315c8bc26b46ec56"
+}

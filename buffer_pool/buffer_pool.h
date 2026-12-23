@@ -2,9 +2,12 @@
 
 #include <cuda_runtime_api.h>
 
-#include <unordered_map>
-#include <utility>
+#include <cstddef>
 #include <vector>
+
+#ifdef BPM_CPU_PAGE_TABLE
+#include <unordered_map>
+#endif
 
 #include "lfu_cache.h"
 #include "lru_cache.h"
@@ -20,41 +23,56 @@ class BufferPool {
   auto FindLFU(std::vector<int>& row_idxs) -> float*;
 
  private:
-  auto Fetch(std::vector<int>& row_idxs, std::vector<int>& batch_idxs, std::vector<float>& batch_values) -> float*;
-  void Evict(int idx);
-  void Write(std::vector<float*>& value, std::vector<int>& row_idxs);
+  enum class CacheType {LRU, Hash, LFU};
+
+  auto Find(const std::vector<int>& row_idxs, CacheType policy) -> float*;
+  void Fetch(const std::vector<int>& row_idxs, const std::vector<int>& batch_idxs);
+  void SetPolicy(CacheType policy);
 
   int bpm_capacity;
-  int bpm_size;
+  int bpm_size = 0;
   int query_size;
-  float* rows_cached;
+  int next_victim = 0;
+  float* rows_cached = nullptr;
   float* rows_requested;
-  float** rows_to_write;
-  int* cache_idxs_to_write;
-  float** rows_hit;
-  int* batch_idxs_hit;
   float* rows_to_fetch;
   int* batch_idxs_to_fetch;
   int* buffer_idxs_to_fetch;
-  int batch_size;
   float* cpu_mapped_values;
   int* miss_ids;
 
+#ifdef BPM_CPU_PAGE_TABLE
+  std::unordered_map<int, int> cpu_page_table;
+  std::vector<int> cpu_slot_rows;
+#else
+  std::size_t bucket_count = 1;
+  std::size_t evictions_since_rebuild = 0;
+  int* buckets = nullptr;
+  int* slot_rows = nullptr;
+  std::size_t* slot_buckets = nullptr;
+  int* device_row_ids;
+  int* host_miss_groups;
+  int* mapped_miss_groups;
+#endif
+  int* device_slots;
+  int* device_admission_positions;
+  std::vector<int> lookup_slots;
+
   std::vector<float> batch_values;
   std::vector<int> fetchBufferPos;
-  std::vector<int> free_slots;
 
+  bool profile;
+  std::size_t profile_requests = 0;
+  std::size_t profile_misses = 0;
+  double lookup_ms = 0;
+  double fetch_ms = 0;
+  double update_ms = 0;
 
-  enum class CacheType {LRU, Hash, LFU};
-  CacheType style = CacheType::LRU;
+  CacheType style = CacheType::Hash;
   cudaStream_t stream;
-  cudaStream_t hitStream;
+  float* valueRows;
 
-  // value rows to fetch from CPU memory
-  float *valueRows;
-
-  // maps rows in CPU memory to offsets in GPU memory
-  std::unordered_map<int, float*> rows;
+  // Replacement policies track slot IDs only.
   LRUCache lru;
   LFUCache lfu;
 };

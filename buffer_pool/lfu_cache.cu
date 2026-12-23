@@ -3,7 +3,6 @@
 LFUCache::LFUCache(int capacity) {
     cap = capacity;
     size = 0;
-    minFrequency = 0;
 }
 
 int LFUCache::get(int key) {
@@ -16,10 +15,6 @@ int LFUCache::get(int key) {
     frequencies[f].erase(iter);
     if (frequencies[f].empty()) {
         frequencies.erase(f);
-
-        if (minFrequency == f) {
-            minFrequency++;
-        }
     }
 
     insert(key, f + 1, kv.second);
@@ -38,16 +33,16 @@ void LFUCache::put(int key, int value) {
     }
     if ((size_t)cap == cache.size()) evict();
 
-    minFrequency = 1;
     insert(key, 1, value);
 }
 
 int LFUCache::evict() {
     if (cache.empty()) return -1;
-    auto& bucket = frequencies[minFrequency];
+    auto least_frequent = frequencies.begin();
+    auto& bucket = least_frequent->second;
     const auto victim = bucket.front();
     bucket.pop_front();
-    if (bucket.empty()) frequencies.erase(minFrequency);
+    if (bucket.empty()) frequencies.erase(least_frequent);
     cache.erase(victim.first);
     return victim.second;
 }

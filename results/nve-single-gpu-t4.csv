@@ -1,0 +1,16 @@
+trial,method,seconds,million_keys_per_second,algorithmic_gib_per_second
+0,demand,0.54,48.61,23.18
+0,bloom,0.43,61.60,29.37
+0,nve_sort,0.56,47.17,22.49
+0,torch,0.09,284.78,135.80
+0,torch_cpu,10.30,2.54,1.21
+1,nve_sort,0.55,47.35,22.58
+1,torch,0.09,285.52,136.15
+1,torch_cpu,10.32,2.54,1.21
+1,demand,0.54,48.62,23.18
+1,bloom,0.43,61.63,29.39
+2,torch_cpu,10.32,2.54,1.21
+2,demand,0.54,48.52,23.14
+2,bloom,0.43,61.57,29.36
+2,nve_sort,0.56,47.23,22.52
+2,torch,0.09,285.76,136.26

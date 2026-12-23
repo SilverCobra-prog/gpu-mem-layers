@@ -14,6 +14,6 @@ __host__ __device__ inline float synthetic_value(int row, int col) {
 void fill_synthetic(float* table, size_t num_rows);
 
 void weighted_sum(const float* rows, const int* ids, const float* weights, int num_lookups,
-                  int k, float* output, float** rowPtrs = nullptr);
+                  int k, float* output, float** rowPtrs = nullptr, cudaStream_t stream = nullptr);
 
 void ondemand_fetch(float* staged, const float* table, const int* ids, int count);

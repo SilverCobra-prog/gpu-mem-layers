@@ -13,3 +13,9 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+*.md
+
+/pkm_prefetch
+/pkm_prefetch_nve
+/benchmarks/nve_adapter.so
+/benchmarks/meta_adapter.so

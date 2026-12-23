@@ -39,8 +39,8 @@ __global__ void kernel_weighted_sum(const float* rows, const int* ids, const flo
 }
 
 void weighted_sum(const float* rows, const int* ids, const float* weights, int num_lookups,
-                  int k, float* output, float** rowPtrs) {
-  kernel_weighted_sum<<<num_lookups, VALUES_PER_ROW>>>(rows, ids, weights, k, output, rowPtrs);
+                  int k, float* output, float** rowPtrs, cudaStream_t stream) {
+  kernel_weighted_sum<<<num_lookups, VALUES_PER_ROW, 0, stream>>>(rows, ids, weights, k, output, rowPtrs);
 }
 
 void ondemand_fetch(float* staged, const float* table, const int* ids, int count) {

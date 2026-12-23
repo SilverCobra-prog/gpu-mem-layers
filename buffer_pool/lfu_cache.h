@@ -2,15 +2,15 @@
 
 #include <unordered_map>
 #include <list>
+#include <map>
 
 // key = table row id, value = buffer pool slot
 class LFUCache {
     public:
-        std::unordered_map<int, std::list<std::pair<int, int>>> frequencies;
+        std::map<int, std::list<std::pair<int, int>>> frequencies;
         std::unordered_map<int, std::pair<int, std::list<std::pair<int, int>>::iterator>> cache;
         int cap;
         int size;
-        int minFrequency;
 
         LFUCache(int capacity);
         int get(int key);              // -1 on miss

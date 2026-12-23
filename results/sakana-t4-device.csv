@@ -1,0 +1,16 @@
+dataset,variant,median_ms,trial1_ms,trial2_ms,trial3_ms,trial4_ms,trial5_ms
+sakana-banking77,pool_hash,1.977,2.023,1.972,1.977,1.947,1.991
+sakana-banking77,dedup,1.481,1.481,1.486,1.48,1.48,1.481
+sakana-banking77,gpu_copy,1.225,1.23,1.23,1.223,1.225,1.213
+sakana-banking77,gpu_ptr,0.906,0.906,0.908,0.915,0.903,0.9
+sakana-banking77,gpu_graph,0.894,0.898,0.894,0.912,0.88,0.89
+sakana-squad,pool_hash,0.678,0.754,0.67,0.677,0.678,0.681
+sakana-squad,dedup,1.656,1.663,1.654,1.644,1.667,1.656
+sakana-squad,gpu_copy,0.643,0.652,0.643,0.643,0.644,0.641
+sakana-squad,gpu_ptr,0.326,0.338,0.324,0.326,0.329,0.325
+sakana-squad,gpu_graph,0.326,0.344,0.329,0.326,0.321,0.323
+sakana-wikitext,pool_hash,3.022,3.022,2.959,3.015,3.773,3.984
+sakana-wikitext,dedup,1.958,1.956,1.941,1.958,1.963,1.959
+sakana-wikitext,gpu_copy,1.888,1.952,1.88,1.888,1.888,1.886
+sakana-wikitext,gpu_ptr,1.585,1.622,1.585,1.576,1.585,1.583
+sakana-wikitext,gpu_graph,1.577,1.588,1.574,1.579,1.577,1.575
